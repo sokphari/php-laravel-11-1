@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\Route;
 | be assigned to the "web" middleware group. Make something great!
 |
 */
-
+//public route
 Route::controller(ProductController::class)->group(function(){
     Route::get('/','index')->name('index.get');
     Route::post('/product/store','store')->name('store.post');
@@ -21,3 +21,11 @@ Route::controller(ProductController::class)->group(function(){
     Route::get('/product/edit/{id}','edit')->name('edit.get');
     Route::put('/product/update/{id}','update')->name('update.put');
 });
+
+Route::get('/user',function(){
+    return "សួស្តីមនុស្សលោក";
+});
+//protected route
+Route::get('/admin-dashboard',function(){
+    return "Welcome to Dashboard";
+})->middleware('auth.admin');
